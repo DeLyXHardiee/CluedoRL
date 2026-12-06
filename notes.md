@@ -23,7 +23,7 @@ EDIT: New idea is to simply restrict the model from accusing until there are at 
 
 
 # Primary metrics
-1. Score against the test pool. The model alone against n − 1 test bots, at every count from 3 to 6, using best.pt.
+1. Score against the test pool. The model alone against n − 1 test bots, at every count from 3 to 6, using final.pt.
   - We report the mean score across seeds with a 95% CI for each method, and the difference between methods with its CI.
   - The standard deviation across seeds is our robustness number.
 
