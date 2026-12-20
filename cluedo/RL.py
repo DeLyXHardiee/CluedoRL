@@ -48,6 +48,7 @@ TEST_POOL = [
     "random_gamble_knowledge_bot",
 ]
 
+
 assert not any(bot in VAL_POOL for bot in TRAIN_POOL), "Validation pool overlaps with training pool"
 assert not any(bot in TEST_POOL for bot in TRAIN_POOL), "Test pool overlaps with training pool"
 assert not any(bot in TEST_POOL for bot in VAL_POOL), "Test pool overlaps with validation pool"

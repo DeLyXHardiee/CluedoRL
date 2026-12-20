@@ -99,10 +99,9 @@ botMap = {
 }
 
 TEST_POOL = [
+    random_gamble_no_inference_bot,
     bluff_gamble_gullible_bot,
-    random_certain_knowledge_bot,
-    bluff_gamble_no_inference_bot,
-    random_certain_no_inference_bot,
+    random_gamble_knowledge_bot,
 ]
 
 FALLS_FOR_BLUFFS = [
