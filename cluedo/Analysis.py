@@ -262,12 +262,12 @@ def mean_ci(values):
     half = T95[len(values)] * statistics.stdev(values) / len(values) ** 0.5
     return statistics.mean(values), half
 
-def grouped_bars(ax, groups, get_values):
+def grouped_bars(ax, groups, get_values, colors=COLORS):
     for offset, method in zip((-0.2, 0.2), METHODS):
         stats = [mean_ci(get_values(method, group)) for group in groups]
         x = [i + offset for i in range(len(groups))]
         ax.bar(x, [s[0] for s in stats], 0.38, yerr=[s[1] for s in stats],
-               capsize=3, color=COLORS[method], label=METHODS[method])
+               capsize=3, color=colors[method], label=METHODS[method])
     ax.set_xticks(range(len(groups)))
     ax.set_xticklabels([str(group).replace("_", "\n") for group in groups])
     ax.grid(axis="y", alpha=0.3)
@@ -302,14 +302,17 @@ def plot_baseline_bot_win_rates(root="analysis"):
         return rates
 
     fig, axes = plt.subplots(2, 2, figsize=(9, 8), layout="constrained")
+    colors = {"bots_run": "#7b3294", "self_run": "#008c72"}
     for ax, n in zip(axes.flat, (3, 4, 5, 6)):
-        grouped_bars(ax, (n,), values)
+        grouped_bars(ax, (n,), values, colors)
         ax.axhline(1 / n, color="gray", linestyle="--", label="Fair share (1/n)")
         ax.set_title(f"{n} players")
         ax.set_xticks([])
         ax.set_ylabel("Bot win rate")
     fig.suptitle("Baseline bot vs models")
-    fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="outside lower center", ncols=3)
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    labels = [f"vs {label}" if label in METHODS.values() else label for label in labels]
+    fig.legend(handles, labels, loc="outside lower center", ncols=3)
     fig.savefig(os.path.join(root, "baseline_bot_win_rates.png"), dpi=200)
     plt.close(fig)
 
