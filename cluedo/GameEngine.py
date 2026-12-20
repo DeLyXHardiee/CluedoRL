@@ -1,9 +1,6 @@
-# Cluedo Game Engine class
 import random
 import enum
 
-#set recursion limit for deep game state observations
-import sys
 from datetime import datetime
 
 # Enum for action types in the game
@@ -64,7 +61,6 @@ class CluedoGameEngine:
 
     #Step 1
     def start_game(self):
-        #print("Starting game with players:", [self.players.index(player) for player in self.players])
         # Initialize the game, deal cards, and set up the envelope
         self.n_players = len(self.players)
         # step in rng so next game is new
@@ -132,7 +128,6 @@ class CluedoGameEngine:
         if self.turns_taken >= self.max_turns:
             self.done = True
             self.truncated = True
-            #self.printToFile()
 
     # Execute a single game step based on the player's action.
     def step(self, action):
@@ -145,7 +140,6 @@ class CluedoGameEngine:
         elif action[0] == ActionTypes.SUGGEST:
             suggestion = action[1:]
             revealed_card, revealed_by, passed = self.suggestLoop(player, suggestion)
-            #print(f"Suggestion made by {player.seat}: {suggestion}, revealed card: {revealed_card}, revealed by: {revealed_by.seat if revealed_by else revealed_by}")
             self.turns[-1] = (self.turns_taken, self.playerToSeat[player], action, (revealed_card, self.playerToSeat[revealed_by] if revealed_by else revealed_by))
             self.phase = AFTER_SUGGEST
             self.broadcastEvent({
@@ -166,7 +160,6 @@ class CluedoGameEngine:
             if correct:
                 self.winner = player
                 self.done = True
-                #self.printToFile()
             else:
                 self.eliminated_players.append(player)
                 if len(self.eliminated_players) == self.n_players:
@@ -232,6 +225,7 @@ class CluedoGameEngine:
             if self.playerToSeat[player] not in (event["seat"], event["answerer"]):
                 view["shown"] = None
             player.observe(view)
+        self.printTurn(event)
 
     def printToFile(self):
         with open("turns_log.txt", "a") as f:
@@ -242,3 +236,34 @@ class CluedoGameEngine:
             f.write("Format: turn_number, player_seat, action, (revealed_card, revealed_by)\n")
             for turn in self.turns:
                 f.write(str(turn) + "\n")
+    
+    def printTurn(self, event):
+        envelope_str = f"Envelope: {self.envelope['suspect']} + {self.envelope['weapon']} + {self.envelope['room']}"
+        log_line = f"Broadcasting event: Turn {event.get('turn', '?')}, Seat {event['seat']} is taking action {event['kind']} with cards {event.get('cards')}, seat {event.get('answerer')} revealed card {event.get('shown')}, passed by {event.get('passed')}"
+        print(log_line)
+        
+        with open("game_log.txt", "a") as f:
+            f.write(log_line + " | " + envelope_str + "\n")
+            sorted_players = sorted(self.players, key=lambda p: self.playerToSeat[p])
+            for player in sorted_players:
+                seat = self.playerToSeat[player]
+                player_name = f"{player.label} ({player})"
+                f.write(f"\n--- {player_name} [Seat {seat}] view after turn ---\n")
+                candidates = player.knowledge.candidates()
+                candidate_groups = (
+                    [card for card in candidates if 0 <= card < 6],
+                    [card for card in candidates if 6 <= card < 12],
+                    [card for card in candidates if 12 <= card < 21],
+                )
+                candidates_str = ", ".join(
+                    "{" + ", ".join(str(card) for card in group) + "}"
+                    for group in candidate_groups
+                )
+                f.write(f"Candidates: {candidates_str}\n")
+                f.write(player.knowledge.get_table_string())
+                f.write("\n\n")
+        
+        for player in self.players:
+            seat = self.playerToSeat[player]
+            print(f"Seat {seat} view: ")
+            player.knowledge.print_table()

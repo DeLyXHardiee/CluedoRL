@@ -127,6 +127,19 @@ def analyse_bot(path, label, bot, botname, out_dir, games=2000, seed=1):
         save_rows(action_rows, actions_path)
         save_rows(game_rows, game_path)
 
+def analyse_model_vs_bot(path, label, bot, botname, out_dir, games=2000, seed=1):
+    policy1 = load_actor(path)
+    os.makedirs(out_dir, exist_ok=True)
+    for n in (4, 6):
+        model1Lineup = [(label, lambda: RLActor(policy1)) for i in range(n//2)]
+        botLineup = [(botname, lambda: bot()) for i in range(n//2)]
+        lineup = lambda rng: model1Lineup + botLineup
+        action_rows, game_rows = play_games(lineup, games, seed)
+        actions_path = os.path.join(out_dir, f"test_{n}_{label}_vs_{botname}_actions.csv")
+        game_path = os.path.join(out_dir, f"test_{n}_{label}_vs_{botname}_game.csv")
+        save_rows(action_rows, actions_path)
+        save_rows(game_rows, game_path)
+
 def analyse_model_vs_model(path1, label1, path2, label2, out_dir, games=2000, seed=1):
     policy1 = load_actor(path1)
     policy2 = load_actor(path2)
@@ -141,13 +154,23 @@ def analyse_model_vs_model(path1, label1, path2, label2, out_dir, games=2000, se
         save_rows(action_rows, actions_path)
         save_rows(game_rows, game_path)
 
+def play_video_game(selfplayModel, bottrainedModel, bot, games=1, seed=0):
+    policy_selfplay = load_actor(selfplayModel)
+    policy_bottrained = load_actor(bottrainedModel)
+    lineup = lambda rng: (
+        [("selfplay", lambda: RLActor(policy_selfplay))] +
+        [("bottrained", lambda: RLActor(policy_bottrained))] +
+        [(bot.__name__, lambda: bot())]
+    )
+    action_rows, game_rows = play_games(lineup, games, seed)
+
+
 def load_log(path):
     with open(path, newline="") as f:
         rows = list(csv.DictReader(f))
     if not rows:
         return {}
     return {key: [float(row[key]) for row in rows] for key in rows[0]}
-
 
 def moving_average(values, window):
     averages = []
@@ -218,8 +241,6 @@ def plot_eval_log(run_dir):
 def plot_run(run_dir):
     plot_train_log(run_dir)
     plot_eval_log(run_dir)
-
-
 
 METHODS = {"bots_run": "Bot-trained", "self_run": "Self-play"}
 COLORS = {"bots_run": "#1f77b4", "self_run": "#e8702a"}

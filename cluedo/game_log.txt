@@ -1,0 +1,500 @@
+Broadcasting event: Turn 0, Seat 0 is taking action ActionTypes.SUGGEST with cards (3, 7, 13), seat 1 revealed card 13, passed by [] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {1, 3, 4, 5}, {6, 7, 9, 10, 11}, {12, 15, 17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  -  N  -  -  -  -  -  N  -  -  -  -  Y  N  -  N  -  -  -  N  
+Seat 2:   N  -  N  -  -  -  -  -  N  -  -  -  -  N  N  -  N  -  -  -  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {0, 2, 3, 4, 5}, {7, 8, 10, 11}, {12, 14, 15, 16, 17, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  N  -  -  -  -  N  -  -  N  -  -  -  N  -  -  -  -  N  N  -  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   -  N  -  -  -  -  N  -  -  N  -  -  -  N  -  -  -  -  N  N  -  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {0, 1, 2, 4}, {6, 8, 9, 10}, {14, 16, 17, 18, 19, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  -  N  -  N  -  N  -  -  -  N  N  N  -  N  -  -  -  -  -  
+Seat 1:   -  -  -  N  -  N  -  N  -  -  -  N  N  Y  -  N  -  -  -  -  -  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+
+Broadcasting event: Turn 1, Seat 1 is taking action ActionTypes.SUGGEST with cards (2, 10, 14), seat 0 revealed card 2, passed by [2] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {1, 3, 4, 5}, {6, 7, 9, 10, 11}, {12, 15, 17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  -  N  -  -  -  -  -  N  -  -  -  -  Y  N  -  N  -  -  -  N  
+Seat 2:   N  -  N  -  -  -  -  -  N  -  N  -  -  N  N  -  N  -  -  -  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {0, 3, 4, 5}, {7, 8, 10, 11}, {12, 14, 15, 16, 17, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  N  Y  -  -  -  N  -  -  N  -  -  -  N  -  -  -  -  N  N  -  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   -  N  N  -  -  -  N  -  -  N  N  -  -  N  N  -  -  -  N  N  -  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {0, 1, 2, 4}, {6, 8, 9, 10}, {14, 16, 17, 18, 19, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  -  N  -  N  -  N  -  -  -  N  N  N  -  N  -  -  -  -  -  
+Seat 1:   -  -  -  N  -  N  -  N  -  -  -  N  N  Y  -  N  -  -  -  -  -  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+
+Broadcasting event: Turn 2, Seat 2 is taking action ActionTypes.SUGGEST with cards (2, 8, 16), seat 0 revealed card 2, passed by [] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {1, 3, 4, 5}, {6, 7, 9, 10, 11}, {12, 15, 17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  -  N  -  -  -  -  -  N  -  -  -  -  Y  N  -  N  -  -  -  N  
+Seat 2:   N  -  N  -  -  -  -  -  N  -  N  -  -  N  N  -  N  -  -  -  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {0, 3, 4, 5}, {7, 8, 10, 11}, {12, 14, 15, 16, 17, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  N  Y  -  -  -  N  -  -  N  -  -  -  N  -  -  -  -  N  N  -  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   -  N  N  -  -  -  N  -  -  N  N  -  -  N  N  -  -  -  N  N  -  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {0, 1, 4}, {6, 8, 9, 10}, {14, 16, 17, 18, 19, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  Y  N  -  N  -  N  -  -  -  N  N  N  -  N  -  -  -  -  -  
+Seat 1:   -  -  N  N  -  N  -  N  -  -  -  N  N  Y  -  N  -  -  -  -  -  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+
+Broadcasting event: Turn 3, Seat 0 is taking action ActionTypes.SUGGEST with cards (3, 10, 17), seat 2 revealed card 3, passed by [1] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {1, 4, 5}, {10}, {12, 15, 17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  -  N  N  -  -  -  -  N  -  N  -  -  Y  N  -  N  N  -  -  N  
+Seat 2:   N  -  N  Y  -  -  -  -  N  -  N  -  -  N  N  -  N  -  -  -  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {0, 3, 4, 5}, {7, 8, 10, 11}, {12, 14, 15, 16, 17, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  N  Y  -  -  -  N  -  -  N  -  -  -  N  -  -  -  -  N  N  -  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   -  N  N  -  -  -  N  -  -  N  N  -  -  N  N  -  -  -  N  N  -  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {0, 1, 4}, {6, 8, 9, 10}, {14, 16, 17, 18, 19, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  Y  N  -  N  -  N  -  -  -  N  N  N  -  N  -  -  -  -  -  
+Seat 1:   -  -  N  N  -  N  -  N  -  -  N  N  N  Y  -  N  -  N  -  -  -  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+
+Broadcasting event: Turn 4, Seat 1 is taking action ActionTypes.SUGGEST with cards (4, 8, 15), seat 2 revealed card 15, passed by [] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {1, 4, 5}, {10}, {12, 15, 17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  -  N  N  -  -  -  -  N  -  N  -  -  Y  N  -  N  N  -  -  N  
+Seat 2:   N  -  N  Y  -  -  -  -  N  -  N  -  -  N  N  -  N  -  -  -  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {0, 3, 4, 5}, {7, 8, 10, 11}, {12, 14, 16, 17, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  N  Y  -  -  -  N  -  -  N  -  -  -  N  -  N  -  -  N  N  -  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   -  N  N  -  -  -  N  -  -  N  N  -  -  N  N  Y  -  -  N  N  -  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {0, 1, 4}, {6, 8, 9, 10}, {14, 16, 17, 18, 19, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  Y  N  -  N  -  N  -  -  -  N  N  N  -  N  -  -  -  -  -  
+Seat 1:   -  -  N  N  -  N  -  N  -  -  N  N  N  Y  -  N  -  N  -  -  -  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+
+Broadcasting event: Turn 5, Seat 2 is taking action ActionTypes.SUGGEST with cards (4, 10, 16), seat 0 revealed card 16, passed by [] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {1, 4, 5}, {10}, {12, 15, 17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  -  N  N  -  -  -  -  N  -  N  -  -  Y  N  -  N  N  -  -  N  
+Seat 2:   N  -  N  Y  -  -  -  -  N  -  N  -  -  N  N  -  N  -  -  -  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {0, 3, 4, 5}, {7, 8, 10, 11}, {12, 14, 16, 17, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  N  Y  -  -  -  N  -  -  N  -  -  -  N  -  N  -  -  N  N  -  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   -  N  N  -  -  -  N  -  -  N  N  -  -  N  N  Y  -  -  N  N  -  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {0, 1, 4}, {6, 8, 9, 10}, {14, 17, 18, 19, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  Y  N  -  N  -  N  -  -  -  N  N  N  -  N  Y  -  -  -  -  
+Seat 1:   -  -  N  N  -  N  -  N  -  -  N  N  N  Y  -  N  N  N  -  -  -  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+
+Broadcasting event: Turn 6, Seat 0 is taking action ActionTypes.SUGGEST with cards (4, 10, 15), seat 2 revealed card 15, passed by [1] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {1, 4, 5}, {10}, {12, 17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  -  N  N  N  -  -  -  N  -  N  -  -  Y  N  N  N  N  -  -  N  
+Seat 2:   N  -  N  Y  -  -  -  -  N  -  N  -  -  N  N  Y  N  -  -  -  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {0, 3, 4, 5}, {7, 8, 10, 11}, {12, 14, 16, 17, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  N  Y  -  -  -  N  -  -  N  -  -  -  N  -  N  -  -  N  N  -  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   -  N  N  -  -  -  N  -  -  N  N  -  -  N  N  Y  -  -  N  N  -  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {0, 1, 4}, {6, 8, 9, 10}, {14, 17, 18, 19, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  Y  N  -  N  -  N  -  -  -  N  N  N  -  N  Y  -  -  -  -  
+Seat 1:   -  -  N  N  N  N  -  N  -  -  N  N  N  Y  -  N  N  N  -  -  -  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+
+Broadcasting event: Turn 7, Seat 1 is taking action ActionTypes.SUGGEST with cards (5, 11, 20), seat 2 revealed card 5, passed by [] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {1, 4, 5}, {10}, {12, 17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  -  N  N  N  -  -  -  N  -  N  -  -  Y  N  N  N  N  -  -  N  
+Seat 2:   N  -  N  Y  -  -  -  -  N  -  N  -  -  N  N  Y  N  -  -  -  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {0, 3, 4}, {7, 8, 10, 11}, {12, 14, 16, 17, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  N  Y  -  -  N  N  -  -  N  -  -  -  N  -  N  -  -  N  N  -  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   -  N  N  -  -  Y  N  -  -  N  N  -  -  N  N  Y  -  -  N  N  -  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {0, 1, 4}, {6, 8, 9, 10}, {14, 17, 18, 19, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  Y  N  -  N  -  N  -  -  -  N  N  N  -  N  Y  -  -  -  -  
+Seat 1:   -  -  N  N  N  N  -  N  -  -  N  N  N  Y  -  N  N  N  -  -  -  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+
+Broadcasting event: Turn 8, Seat 2 is taking action ActionTypes.SUGGEST with cards (4, 8, 19), seat 0 revealed card 8, passed by [] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {1, 4, 5}, {10}, {12, 17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  -  N  N  N  -  -  -  N  -  N  -  -  Y  N  N  N  N  -  -  N  
+Seat 2:   N  -  N  Y  -  -  -  -  N  -  N  -  -  N  N  Y  N  -  -  -  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {0, 3, 4}, {7, 8, 10, 11}, {12, 14, 16, 17, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  N  Y  -  -  N  N  -  -  N  -  -  -  N  -  N  -  -  N  N  -  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   -  N  N  -  -  Y  N  -  -  N  N  -  -  N  N  Y  -  -  N  N  -  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {0, 1, 4}, {6, 9, 10}, {14, 17, 18, 19, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  Y  N  -  N  -  N  Y  -  -  N  N  N  -  N  Y  -  -  -  -  
+Seat 1:   -  -  N  N  N  N  -  N  N  -  N  N  N  Y  -  N  N  N  -  -  -  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+
+Broadcasting event: Turn 9, Seat 0 is taking action ActionTypes.SUGGEST with cards (4, 10, 12), seat 2 revealed card 12, passed by [1] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {1, 4, 5}, {10}, {17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  -  N  N  N  -  -  -  N  -  N  -  N  Y  N  N  N  N  -  -  N  
+Seat 2:   N  -  N  Y  -  -  -  -  N  -  N  -  Y  N  N  Y  N  -  -  -  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {0, 3, 4}, {7, 8, 10, 11}, {12, 14, 16, 17, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  N  Y  -  -  N  N  -  -  N  -  -  -  N  -  N  -  -  N  N  -  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   -  N  N  -  -  Y  N  -  -  N  N  -  -  N  N  Y  -  -  N  N  -  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {0, 1, 4}, {6, 9, 10}, {14, 17, 18, 19, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  Y  N  -  N  -  N  Y  -  -  N  N  N  -  N  Y  -  -  -  -  
+Seat 1:   -  -  N  N  N  N  -  N  N  -  N  N  N  Y  -  N  N  N  -  -  -  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+
+Broadcasting event: Turn 10, Seat 1 is taking action ActionTypes.SUGGEST with cards (4, 11, 12), seat 2 revealed card 11, passed by [] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {1, 4, 5}, {10}, {17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  -  N  N  N  -  -  -  N  -  N  -  N  Y  N  N  N  N  -  -  N  
+Seat 2:   N  -  N  Y  -  -  -  -  N  -  N  -  Y  N  N  Y  N  -  -  -  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {0, 3, 4}, {7, 8, 10}, {12, 14, 16, 17, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  N  Y  -  -  N  N  -  -  N  -  N  -  N  -  N  -  -  N  N  -  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   -  N  N  -  -  Y  N  -  -  N  N  Y  -  N  N  Y  -  -  N  N  -  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {0, 1, 4}, {6, 9, 10}, {14, 17, 18, 19, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  Y  N  -  N  -  N  Y  -  -  N  N  N  -  N  Y  -  -  -  -  
+Seat 1:   -  -  N  N  N  N  -  N  N  -  N  N  N  Y  -  N  N  N  -  -  -  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+
+Broadcasting event: Turn 11, Seat 2 is taking action ActionTypes.SUGGEST with cards (4, 10, 12), seat None revealed card None, passed by [0, 1] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {1, 4, 5}, {10}, {17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  -  N  N  N  -  -  -  N  -  N  -  N  Y  N  N  N  N  -  -  N  
+Seat 2:   N  -  N  Y  -  -  -  -  N  -  N  -  Y  N  N  Y  N  -  -  -  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {0, 3, 4}, {10}, {12, 14, 17, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  N  Y  -  N  N  N  -  Y  N  N  N  N  N  -  N  Y  -  N  N  -  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   -  N  N  -  -  Y  N  -  N  N  N  Y  -  N  N  Y  N  -  N  N  -  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {4}, {10}, {14, 17, 18, 19, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  Y  N  N  N  -  N  Y  -  N  N  N  N  -  N  Y  -  -  -  -  
+Seat 1:   -  -  N  N  N  N  -  N  N  -  N  N  N  Y  -  N  N  N  -  -  -  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+
+Broadcasting event: Turn 12, Seat 0 is taking action ActionTypes.SUGGEST with cards (1, 10, 18), seat 1 revealed card 1, passed by [] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {4, 5}, {10}, {17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  Y  N  N  N  -  -  -  N  -  N  -  N  Y  N  N  N  N  -  -  N  
+Seat 2:   N  N  N  Y  -  -  -  -  N  -  N  -  Y  N  N  Y  N  -  -  -  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {0, 3, 4}, {10}, {12, 14, 17, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  N  Y  -  N  N  N  -  Y  N  N  N  N  N  -  N  Y  -  N  N  -  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   -  N  N  -  -  Y  N  -  N  N  N  Y  -  N  N  Y  N  -  N  N  -  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {4}, {10}, {14, 17, 18, 19, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  Y  N  N  N  -  N  Y  -  N  N  N  N  -  N  Y  -  -  -  -  
+Seat 1:   -  -  N  N  N  N  -  N  N  -  N  N  N  Y  -  N  N  N  -  -  -  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+
+Broadcasting event: Turn 13, Seat 1 is taking action ActionTypes.SUGGEST with cards (4, 10, 12), seat 2 revealed card 12, passed by [] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {4, 5}, {10}, {17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  Y  N  N  N  -  -  -  N  -  N  -  N  Y  N  N  N  N  -  -  N  
+Seat 2:   N  N  N  Y  -  -  -  -  N  -  N  -  Y  N  N  Y  N  -  -  -  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {0, 3, 4}, {10}, {14, 17, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  N  Y  -  N  N  N  -  Y  N  N  N  N  N  -  N  Y  -  N  N  -  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   -  N  N  -  -  Y  N  -  N  N  N  Y  Y  N  N  Y  N  -  N  N  -  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {4}, {10}, {14, 17, 18, 19, 20}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  Y  N  N  N  -  N  Y  -  N  N  N  N  -  N  Y  -  -  -  -  
+Seat 1:   -  -  N  N  N  N  -  N  N  -  N  N  N  Y  -  N  N  N  -  -  -  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+
+Broadcasting event: Turn 14, Seat 2 is taking action ActionTypes.SUGGEST with cards (4, 10, 20), seat 0 revealed card 20, passed by [] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {4, 5}, {10}, {17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  Y  N  N  N  -  -  -  N  -  N  -  N  Y  N  N  N  N  -  -  N  
+Seat 2:   N  N  N  Y  -  -  -  -  N  -  N  -  Y  N  N  Y  N  -  -  -  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {0, 3, 4}, {10}, {14, 17}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  N  Y  -  N  N  N  -  Y  N  N  N  N  N  -  N  Y  -  N  N  Y  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   -  N  N  -  -  Y  N  -  N  N  N  Y  Y  N  N  Y  N  -  N  N  N  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {4}, {10}, {14, 17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  Y  N  N  N  -  N  Y  -  N  N  N  N  -  N  Y  -  -  -  Y  
+Seat 1:   -  -  N  N  N  N  -  N  N  -  N  N  N  Y  -  N  N  N  -  -  N  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+
+Broadcasting event: Turn 15, Seat 0 is taking action ActionTypes.SUGGEST with cards (4, 10, 12), seat 2 revealed card 12, passed by [1] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {4, 5}, {10}, {17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  Y  N  N  N  -  -  -  N  -  N  -  N  Y  N  N  N  N  -  -  N  
+Seat 2:   N  N  N  Y  -  -  -  -  N  -  N  -  Y  N  N  Y  N  -  -  -  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {0, 3, 4}, {10}, {14, 17}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  N  Y  -  N  N  N  -  Y  N  N  N  N  N  -  N  Y  -  N  N  Y  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   -  N  N  -  -  Y  N  -  N  N  N  Y  Y  N  N  Y  N  -  N  N  N  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {4}, {10}, {14, 17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  Y  N  N  N  -  N  Y  -  N  N  N  N  -  N  Y  -  -  -  Y  
+Seat 1:   -  -  N  N  N  N  -  N  N  -  N  N  N  Y  -  N  N  N  -  -  N  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+
+Broadcasting event: Turn 16, Seat 1 is taking action ActionTypes.SUGGEST with cards (0, 10, 14), seat 0 revealed card 0, passed by [2] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {4, 5}, {10}, {17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  Y  N  N  N  -  -  -  N  -  N  -  N  Y  N  N  N  N  -  -  N  
+Seat 2:   N  N  N  Y  -  -  -  -  N  -  N  -  Y  N  N  Y  N  -  -  -  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {3, 4}, {10}, {14, 17}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  -  N  N  N  -  Y  N  N  N  N  N  -  N  Y  -  N  N  Y  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   N  N  N  -  -  Y  N  -  N  N  N  Y  Y  N  N  Y  N  -  N  N  N  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {4}, {10}, {14, 17, 18, 19}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  Y  N  N  N  -  N  Y  -  N  N  N  N  -  N  Y  -  -  -  Y  
+Seat 1:   -  -  N  N  N  N  -  N  N  -  N  N  N  Y  -  N  N  N  -  -  N  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+
+Broadcasting event: Turn 17, Seat 2 is taking action ActionTypes.SUGGEST with cards (4, 10, 19), seat 1 revealed card 19, passed by [0] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {4, 5}, {10}, {17, 18}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  Y  N  N  N  -  -  -  N  -  N  -  N  Y  N  N  N  N  -  Y  N  
+Seat 2:   N  N  N  Y  -  -  -  -  N  -  N  -  Y  N  N  Y  N  -  -  N  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {3, 4}, {10}, {14, 17}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  -  N  N  N  -  Y  N  N  N  N  N  -  N  Y  -  N  N  Y  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   N  N  N  -  -  Y  N  -  N  N  N  Y  Y  N  N  Y  N  -  N  N  N  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {4}, {10}, {14, 17, 18}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  Y  N  N  N  -  N  Y  -  N  N  N  N  -  N  Y  -  -  N  Y  
+Seat 1:   -  -  N  N  N  N  -  N  N  -  N  N  N  Y  -  N  N  N  -  Y  N  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+
+Broadcasting event: Turn 18, Seat 0 is taking action ActionTypes.SUGGEST with cards (4, 10, 20), seat None revealed card None, passed by [1, 2] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {4}, {10}, {17, 18}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  Y  N  N  N  -  -  -  N  -  N  -  N  Y  N  N  N  N  -  Y  N  
+Seat 2:   N  N  N  Y  N  -  -  -  N  -  N  -  Y  N  N  Y  N  -  -  N  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {4}, {10}, {14, 17}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  -  N  N  N  -  Y  N  N  N  N  N  -  N  Y  -  N  N  Y  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   N  N  N  -  N  Y  N  -  N  N  N  Y  Y  N  N  Y  N  -  N  N  N  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {4}, {10}, {14, 17, 18}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  Y  N  N  N  -  N  Y  -  N  N  N  N  -  N  Y  -  -  N  Y  
+Seat 1:   -  -  N  N  N  N  -  N  N  -  N  N  N  Y  -  N  N  N  -  Y  N  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+
+Broadcasting event: Turn 18, Seat 0 is taking action ActionTypes.ACCUSE with cards (4, 10, 17), seat None revealed card None, passed by [] | Envelope: 4 + 10 + 17
+
+--- selfplay (RLActor(policy = ProbabilisticActor)) [Seat 0] view after turn ---
+Candidates: {4}, {10}, {17, 18}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  N  N  N  N  N  Y  N  N  N  N  N  Y  N  Y  N  N  N  Y  
+Seat 1:   N  Y  N  N  N  -  -  -  N  -  N  -  N  Y  N  N  N  N  -  Y  N  
+Seat 2:   N  N  N  Y  N  -  -  -  N  -  N  -  Y  N  N  Y  N  -  -  N  N  
+
+
+--- make (CluedoActor(main_random, after_suggest_gamble, Knowledge)) [Seat 1] view after turn ---
+Candidates: {4}, {10}, {14, 17}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   Y  N  Y  -  N  N  N  -  Y  N  N  N  N  N  -  N  Y  -  N  N  Y  
+Seat 1:   N  Y  N  N  N  N  Y  N  N  Y  N  N  N  Y  N  N  N  N  Y  Y  N  
+Seat 2:   N  N  N  -  N  Y  N  -  N  N  N  Y  Y  N  N  Y  N  -  N  N  N  
+
+
+--- bottrained (RLActor(policy = ProbabilisticActor)) [Seat 2] view after turn ---
+Candidates: {4}, {10}, {14, 17, 18}
+           0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 
+Seat 0:   -  -  Y  N  N  N  -  N  Y  -  N  N  N  N  -  N  Y  -  -  N  Y  
+Seat 1:   -  -  N  N  N  N  -  N  N  -  N  N  N  Y  -  N  N  N  -  Y  N  
+Seat 2:   N  N  N  Y  N  Y  N  Y  N  N  N  Y  Y  N  N  Y  N  N  N  N  N  
+

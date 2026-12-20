@@ -157,3 +157,5 @@ NO_INFERENCE = [
     first_certain_no_inference_bot,
     first_gamble_no_inference_bot,
 ]
+
+BASELINE = [first_certain_no_inference_bot]
