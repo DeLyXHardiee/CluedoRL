@@ -1,4 +1,5 @@
 import torch
+import argparse
 import csv
 import random
 import os
@@ -6,6 +7,7 @@ import matplotlib.pyplot as plt
 import statistics
 from GameEngine import CluedoGameEngine, SUGGEST, ACCUSE, END
 from RL import RLActor, load_actor, bot_factory, TEST_POOL
+from bots import first_certain_no_inference_bot
 from torchrl.envs.utils import set_exploration_type, ExplorationType
 
 class RecordingEngine(CluedoGameEngine):
@@ -288,6 +290,29 @@ def plot_win_rates(root="analysis"):
     fig.savefig(os.path.join(root, "win_rates.png"), dpi=200)
     plt.close(fig)
 
+def plot_baseline_bot_win_rates(root="analysis"):
+    bot_name = "first_certain_no_inference_bot"
+    bot_label = first_certain_no_inference_bot.label
+
+    def values(method, n):
+        rates = []
+        for model in models_of(method, root):
+            rows = read_rows(root, model, n, f"{bot_name}_vs_{model}", "game")
+            rates.append(sum(row["winner"] == bot_label for row in rows) / len(rows))
+        return rates
+
+    fig, axes = plt.subplots(2, 2, figsize=(9, 8), layout="constrained")
+    for ax, n in zip(axes.flat, (3, 4, 5, 6)):
+        grouped_bars(ax, (n,), values)
+        ax.axhline(1 / n, color="gray", linestyle="--", label="Fair share (1/n)")
+        ax.set_title(f"{n} players")
+        ax.set_xticks([])
+        ax.set_ylabel("Bot win rate")
+    fig.suptitle("Baseline bot vs models")
+    fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="outside lower center", ncols=3)
+    fig.savefig(os.path.join(root, "baseline_bot_win_rates.png"), dpi=200)
+    plt.close(fig)
+
 def behaviour(root, model, n, pool):
     actions = read_rows(root, model, n, pool, "actions")
     games = read_rows(root, model, n, pool, "game")
@@ -377,4 +402,11 @@ def plot_experiments(root="analysis"):
         plot_behaviour(root, pool)
 
 if __name__ == "__main__":
-    plot_experiments()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", default="analysis", help="Directory containing analysis results")
+    parser.add_argument("--baseline-bot", action="store_true", help="Plot the baseline bot's win rates")
+    args = parser.parse_args()
+    if args.baseline_bot:
+        plot_baseline_bot_win_rates(args.root)
+    else:
+        plot_experiments(args.root)
