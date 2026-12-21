@@ -1,5 +1,3 @@
-import random
-
 from Actor import CluedoActor, Knowledge, GullibleKnowledge, NoInferenceKnowledge
 from Strategies import Strategy, main_first, main_random, main_gamble, main_bluff, after_suggest_certain, after_suggest_gamble
 
@@ -11,19 +9,9 @@ class BotList:
         self.name = name
         self.bots = bots
 
-    def get_bots(self):
-        return self.bots
-
 main_strategies = [main_first, main_random, main_gamble, main_bluff]
 after_suggest_strategies = [after_suggest_certain, after_suggest_gamble]
 knowledges = [Knowledge, GullibleKnowledge, NoInferenceKnowledge]
-
-
-def randomBot(seed):
-    seed = random.Random(seed)
-    return lambda: CluedoActor(
-        Strategy(seed.choice(main_strategies), seed.choice(after_suggest_strategies)),
-        seed.choice(knowledges))
 
 def all_bots():
     bots_list = []

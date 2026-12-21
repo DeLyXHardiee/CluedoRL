@@ -1,5 +1,4 @@
 from GameEngine import ActionTypes, Phase
-import random
 
 # Class to create strategy instances for the game. 
 # By running Strategy.strategy an actor should receive an action based on the current game state.

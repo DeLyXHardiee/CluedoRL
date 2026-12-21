@@ -4,8 +4,8 @@ import random
 import os
 import matplotlib.pyplot as plt
 import statistics
-from GameEngine import CluedoGameEngine, SUGGEST, ACCUSE, END
-from RL import RLActor, load_actor, bot_factory, TEST_POOL
+from GameEngine import CluedoGameEngine, ACCUSE
+from RL import RLActor, load_actor
 from torchrl.envs.utils import set_exploration_type, ExplorationType
 
 class RecordingEngine(CluedoGameEngine):
@@ -321,9 +321,6 @@ def plot_histograms(data, key, xlabel, bins, path):
         ax.set_ylabel("Share")
         ax.grid(alpha=0.3)
     fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="outside upper center", ncols=2)
-    fig.savefig(path, dpi=200)
-    plt.close(fig)
-
     fig.savefig(path, dpi=200)
     plt.close(fig)
 

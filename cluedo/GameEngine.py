@@ -2,9 +2,6 @@
 import random
 import enum
 
-#set recursion limit for deep game state observations
-import sys
-from datetime import datetime
 
 # Enum for action types in the game
 class ActionTypes(enum.Enum):
@@ -43,17 +40,7 @@ class CluedoGameEngine:
         self.truncated = False
         self.phase = MAIN
         self.rng = None
-        self.turns = []
         self.publicCards = []
-        self.publicGameState = {}
-        self.revealed_info = {}
-
-    def add_player(self, player):
-        if self.current_turn != 0:
-            return
-        if player not in self.players and len(self.players) < self.playerLimit:
-            self.players.append(player)
-
 
     def start(self, actors):
         self.players = list(actors)
@@ -64,7 +51,6 @@ class CluedoGameEngine:
 
     #Step 1
     def start_game(self):
-        #print("Starting game with players:", [self.players.index(player) for player in self.players])
         # Initialize the game, deal cards, and set up the envelope
         self.n_players = len(self.players)
         # step in rng so next game is new
@@ -110,21 +96,6 @@ class CluedoGameEngine:
             self.seatToPlayer[seat] = player
             player.reset(self, seat, len(self.players), self.hands[player], self.publicCards, self.seed)
 
-    def get_game_dict(self):
-        return {
-            "current_turn": self.current_turn,
-            "turns_taken": self.turns_taken,
-            "eliminated_players": self.eliminated_players,
-            "winner": self.winner if self.winner else None,
-            "done": self.done,
-            "truncated": self.truncated,
-            "phase": self.phase,
-            "turns": self.turns,
-            "hands": {self.playerToSeat[player]: hand for player, hand in self.hands.items()},
-            "public_cards": self.publicCards,
-            "seed": self.seed
-        }
-
     def next_turn(self):
         self.phase = MAIN
         self.current_turn = (self.current_turn + 1) % self.n_players
@@ -132,12 +103,10 @@ class CluedoGameEngine:
         if self.turns_taken >= self.max_turns:
             self.done = True
             self.truncated = True
-            #self.printToFile()
 
     # Execute a single game step based on the player's action.
     def step(self, action):
         player = self.seatToPlayer[self.current_turn]
-        self.turns.append((self.turns_taken, self.playerToSeat[player], action))
         # Skip the turn if the player is eliminated, the action is invalid, or the action is to end the turn.
         if player in self.eliminated_players or not self.validateAction(action) or action[0] == ActionTypes.END:
             self.next_turn()
@@ -145,8 +114,6 @@ class CluedoGameEngine:
         elif action[0] == ActionTypes.SUGGEST:
             suggestion = action[1:]
             revealed_card, revealed_by, passed = self.suggestLoop(player, suggestion)
-            #print(f"Suggestion made by {player.seat}: {suggestion}, revealed card: {revealed_card}, revealed by: {revealed_by.seat if revealed_by else revealed_by}")
-            self.turns[-1] = (self.turns_taken, self.playerToSeat[player], action, (revealed_card, self.playerToSeat[revealed_by] if revealed_by else revealed_by))
             self.phase = AFTER_SUGGEST
             self.broadcastEvent({
                 "turn": self.turns_taken,                 "kind": SUGGEST, "seat": self.playerToSeat[player],
@@ -166,7 +133,6 @@ class CluedoGameEngine:
             if correct:
                 self.winner = player
                 self.done = True
-                #self.printToFile()
             else:
                 self.eliminated_players.append(player)
                 if len(self.eliminated_players) == self.n_players:
@@ -180,7 +146,7 @@ class CluedoGameEngine:
             if player in self.eliminated_players:
                 self.next_turn()
                 continue
-            action = player.act({**self.publicGameState, "phase": self.phase})
+            action = player.act({"phase": self.phase})
             self.step(action)
 
     # Determines which player should reveal and calls their own reveal strategy
@@ -232,13 +198,3 @@ class CluedoGameEngine:
             if self.playerToSeat[player] not in (event["seat"], event["answerer"]):
                 view["shown"] = None
             player.observe(view)
-
-    def printToFile(self):
-        with open("turns_log.txt", "a") as f:
-            f.write("New game: " + str(datetime.now().strftime("%Y-%m-%d %H:%M:%S")) + "\n")
-            f.write("Solution: " + str(self.envelope) + "\n")
-            for player in self.players:
-                f.write(f"Player {self.playerToSeat[player]} hand: {self.hands[player]}\n")
-            f.write("Format: turn_number, player_seat, action, (revealed_card, revealed_by)\n")
-            for turn in self.turns:
-                f.write(str(turn) + "\n")

@@ -1,5 +1,5 @@
 # Cluedo Actor Superclass
-from GameEngine import ActionTypes, AFTER_SUGGEST
+from GameEngine import ActionTypes
 import random
 
 UNKNOWN, YES, NO = 0, 1, 2
@@ -16,22 +16,15 @@ class CluedoActor():
     def reset(self, gameEngine, seat, n, hand, public_cards, seed):
         self.gameEngine = gameEngine
         self.seat = seat
-        self.n = n
         self.hand = hand
-        self.public_cards = public_cards
-        self.last_action = None
         self.knowledge = self.knowledge_class(seat, n, hand, public_cards)
-        self.seed = seed
         self.rng = random.Random(f"{seed}-{seat}")
     
     def observe(self, event):
-        #print("Observing game state:", game_state)
         self.knowledge.observe(event)
     
     def act(self, game_state):
         action = self.strategy.getStrategy(game_state, self.knowledge, self.rng)
-        #print("Acting with action:", action)
-        self.last_action = action
         return action
 
     # Basic reveal strategy: reveal the first matching card in hand
@@ -55,7 +48,6 @@ class CluedoActor():
 # Knowledge representation for Cluedo game, tracking known and possible card ownerships
 class Knowledge:
     def __init__(self, seat, n, hand, face_up):
-        self.seat = seat
         self.n = n
         self.hand_size = 18 // n
         self.table = [[UNKNOWN] * 21 for _ in range(n)]

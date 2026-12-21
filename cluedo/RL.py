@@ -18,9 +18,8 @@ from tensordict import TensorDict
 from tensordict.nn import TensorDictModule
 from torchrl.modules import MLP, ProbabilisticActor, ValueOperator, MaskedCategorical
 from GameEngine import CluedoGameEngine, SUGGEST, ACCUSE, END, AFTER_SUGGEST, MAIN
-from Actor import CluedoActor, Knowledge, GullibleKnowledge, NoInferenceKnowledge
-from functools import partial
-from Strategies import Strategy, main_first, after_suggest_certain, main_random, main_gamble, main_bluff, after_suggest_gamble
+from Actor import CluedoActor
+from Strategies import Strategy
 import bots as bots
 
 MAX_PLAYERS = 6
@@ -78,9 +77,6 @@ class ClueEnv(EnvBase):
         self.player_counts = player_counts
 
         self.actions = ACTIONS
-
-        # dictionary of action to index
-        self.action_to_index = ACTION_TO_INDEX
 
         self.observation_spec = Composite(
             observation=Unbounded(shape=(OBS_SIZE,), dtype=torch.float32),
@@ -169,7 +165,6 @@ class FactoredPolicy(torch.nn.Module):
         self.normalize=normalize
         self.body = MLP(in_features=OBS_SIZE, out_features=45, num_cells=[256, 256])
         self.actions = build_actions()
-        self.groups = [(0, 3), (3, 9), (9, 15), (15, 24), (24, 30), (30, 36), (36, 45)]
         kind_idx = []
         s_idx = []
         w_idx = []
@@ -491,13 +486,12 @@ def evaluate(actor, opponent_factories, games=2000, seed=1, player_counts=(3, 4,
     win_rates["combined"] = combined_score
     return win_rates
 
-def load_actor(path="checkpoints/self_run_20261119-110408_0/final.pt", normalize=True):
+def load_actor(path="checkpoints/self_run_20261128-101205_0/final.pt", normalize=True):
     actor = make_actor(normalize)
     actor.load_state_dict(torch.load(path))
     return actor
 
 if __name__ == "__main__":
-    import sys
     argparser = argparse.ArgumentParser()
     argparser.add_argument("mode", type=str, help="Mode to run: train, eval or plots", choices=["train", "eval", "plots"])
     argparser.add_argument("--method", type=str, default="bots", help="Method to run: bots or self play", choices=["bots", "self"])
@@ -511,6 +505,4 @@ if __name__ == "__main__":
         evaluate(load_actor(), TEST_POOL)
     elif args.mode == "plots":
         from Analysis import plot_run
-        plot_run("checkpoints/self_run_20261122-100206_5")
-    else:
-        argparser.print_help()
+        plot_run("checkpoints/self_run_20261130-140039_5")
