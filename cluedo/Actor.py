@@ -145,6 +145,47 @@ class Knowledge:
                 for r in c if r >= 12
                 if (s, w, r) not in self.wrong_accusations]
 
+
+    # Add whitespace to properly lineup everything in the table for better readability
+    def print_table(self):
+        print("Current knowledge table:")
+        max_seat_width = len(f"Seat {len(self.table)-1}: ")
+        print(" " * max_seat_width + "".join(f"{i:2} " for i in range(len(self.table[0]))))
+        for s, row in enumerate(self.table):
+            print(f"Seat {s}: " + "".join(f"{'N' if x == NO else 'Y' if x == YES else '-':2} " for x in row))
+
+    def get_table_string(self, player_hand=None):
+        result = []
+        
+        # Header row - align with "Envelope: " (10 chars)
+        result.append(" " * 10 + "".join(f"{i:2} " for i in range(len(self.table[0]))))
+        
+        # Add envelope row based on player's knowledge
+        if player_hand is not None:
+            envelope_values = []
+            for card_idx in range(len(self.table[0])):
+                if card_idx in player_hand:
+                    # Player is holding this card, so it's not in envelope
+                    envelope_values.append('N')
+                else:
+                    # Check if player knows anyone is holding this card
+                    card_known_in_hand = False
+                    for seat_row in self.table:
+                        if seat_row[card_idx] == YES:
+                            card_known_in_hand = True
+                            break
+                    envelope_values.append('N' if card_known_in_hand else '-')
+            
+            envelope_row = "Envelope: " + "".join(f"{v:2} " for v in envelope_values)
+            result.append(envelope_row)
+        
+        # Seat rows - pad to same width as "Envelope: "
+        for s, row in enumerate(self.table):
+            seat_values = ['N' if x == NO else 'Y' if x == YES else '-' for x in row]
+            seat_label = f"Seat {s}: ".ljust(10)
+            result.append(seat_label + "".join(f"{v:2} " for v in seat_values))
+        return "\n".join(result)
+
 class GullibleKnowledge(Knowledge):
     # update player to NO on cards that they suggest unless they are already explicitly known to have them
     def observe(self, event):

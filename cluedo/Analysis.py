@@ -1,4 +1,5 @@
 import torch
+import argparse
 import csv
 import random
 import os
@@ -6,6 +7,7 @@ import matplotlib.pyplot as plt
 import statistics
 from GameEngine import CluedoGameEngine, ACCUSE
 from RL import RLActor, load_actor
+from bots import first_certain_no_inference_bot
 from torchrl.envs.utils import set_exploration_type, ExplorationType
 
 class RecordingEngine(CluedoGameEngine):
@@ -64,7 +66,7 @@ def create_model_lineup(bot, label, policy, n):
         return lineup
     return make
 
-def play_games(make_lineup, games, seed):
+def play_games(make_lineup, games, seed, log_turns=False):
     action_rows = []
     game_rows = []
 
@@ -73,6 +75,7 @@ def play_games(make_lineup, games, seed):
     with set_exploration_type(ExplorationType.DETERMINISTIC), torch.no_grad():
         for i in range(games):
             game = RecordingEngine(seed=seed + i)
+            game.log_turns = log_turns
             lineup = make_lineup(rng)
             actors = []
             for label, factory in lineup:
@@ -141,13 +144,23 @@ def analyse_model_vs_model(path1, label1, path2, label2, out_dir, games=2000, se
         save_rows(action_rows, actions_path)
         save_rows(game_rows, game_path)
 
+def play_video_game(selfplayModel, bottrainedModel, bot, games=1, seed=0):
+    policy_selfplay = load_actor(selfplayModel)
+    policy_bottrained = load_actor(bottrainedModel)
+    lineup = lambda rng: (
+        [("selfplay", lambda: RLActor(policy_selfplay))] +
+        [("bottrained", lambda: RLActor(policy_bottrained))] +
+        [(bot.__name__, lambda: bot())]
+    )
+    play_games(lineup, games, seed, log_turns=True)
+
+
 def load_log(path):
     with open(path, newline="") as f:
         rows = list(csv.DictReader(f))
     if not rows:
         return {}
     return {key: [float(row[key]) for row in rows] for key in rows[0]}
-
 
 def moving_average(values, window):
     averages = []
@@ -219,8 +232,6 @@ def plot_run(run_dir):
     plot_train_log(run_dir)
     plot_eval_log(run_dir)
 
-
-
 METHODS = {"bots_run": "Bot-trained", "self_run": "Self-play"}
 COLORS = {"bots_run": "#1f77b4", "self_run": "#e8702a"}
 POOLS = ["normal_knowledge", "all_bots", "test_pool", "falls_for_bluffs",
@@ -239,12 +250,12 @@ def mean_ci(values):
     half = T95[len(values)] * statistics.stdev(values) / len(values) ** 0.5
     return statistics.mean(values), half
 
-def grouped_bars(ax, groups, get_values):
+def grouped_bars(ax, groups, get_values, colors=COLORS):
     for offset, method in zip((-0.2, 0.2), METHODS):
         stats = [mean_ci(get_values(method, group)) for group in groups]
         x = [i + offset for i in range(len(groups))]
         ax.bar(x, [s[0] for s in stats], 0.38, yerr=[s[1] for s in stats],
-               capsize=3, color=COLORS[method], label=METHODS[method])
+               capsize=3, color=colors[method], label=METHODS[method])
     ax.set_xticks(range(len(groups)))
     ax.set_xticklabels([str(group).replace("_", "\n") for group in groups])
     ax.grid(axis="y", alpha=0.3)
@@ -265,6 +276,32 @@ def plot_win_rates(root="analysis"):
         ax.set_ylabel("Win rate")
     fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="outside upper center", ncols=3)
     fig.savefig(os.path.join(root, "win_rates.png"), dpi=200)
+    plt.close(fig)
+
+def plot_baseline_bot_win_rates(root="analysis"):
+    bot_name = "first_certain_no_inference_bot"
+    bot_label = first_certain_no_inference_bot.label
+
+    def values(method, n):
+        rates = []
+        for model in models_of(method, root):
+            rows = read_rows(root, model, n, f"{bot_name}_vs_{model}", "game")
+            rates.append(sum(row["winner"] == bot_label for row in rows) / len(rows))
+        return rates
+
+    fig, axes = plt.subplots(2, 2, figsize=(9, 8), layout="constrained")
+    colors = {"bots_run": "#7b3294", "self_run": "#008c72"}
+    for ax, n in zip(axes.flat, (3, 4, 5, 6)):
+        grouped_bars(ax, (n,), values, colors)
+        ax.axhline(1 / n, color="gray", linestyle="--", label="Fair share (1/n)")
+        ax.set_title(f"{n} players")
+        ax.set_xticks([])
+        ax.set_ylabel("Bot win rate")
+    fig.suptitle("Baseline bot vs models")
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    labels = [f"vs {label}" if label in METHODS.values() else label for label in labels]
+    fig.legend(handles, labels, loc="outside lower center", ncols=3)
+    fig.savefig(os.path.join(root, "baseline_bot_win_rates.png"), dpi=200)
     plt.close(fig)
 
 def behaviour(root, model, n, pool):
@@ -353,4 +390,11 @@ def plot_experiments(root="analysis"):
         plot_behaviour(root, pool)
 
 if __name__ == "__main__":
-    plot_experiments()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", default="analysis", help="Directory containing analysis results")
+    parser.add_argument("--baseline-bot", action="store_true", help="Plot the baseline bot's win rates")
+    args = parser.parse_args()
+    if args.baseline_bot:
+        plot_baseline_bot_win_rates(args.root)
+    else:
+        plot_experiments(args.root)
