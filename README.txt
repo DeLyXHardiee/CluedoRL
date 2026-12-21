@@ -35,7 +35,9 @@ change the path at the bottom of RL.py.
 
 
 EXPERIMENTS AND ANALYSIS
-    python Experiment.py    plays the models listed in models.txt, writes to analysis/
-    python Analysis.py      makes plots from analysis/
+    python -m evaluation.Experiment    plays the models listed in evaluation/models.txt,
+                                       writes to evaluation/analysis/
+    python -m evaluation.Analysis      makes plots from evaluation/analysis/
 
-Experiment.py needs checkpoints/<model>/final.pt for every model in models.txt.
+The experiments need checkpoints/<model>/final.pt for every model in
+evaluation/models.txt.

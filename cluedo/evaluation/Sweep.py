@@ -4,7 +4,7 @@ import re
 from torchrl.envs.utils import ExplorationType
 
 import bots
-from Analysis import analyse_model
+from evaluation.Analysis import analyse_model
 
 POOLS = [
     bots.BotList("falls_for_bluffs", bots.FALLS_FOR_BLUFFS),
@@ -37,7 +37,7 @@ if __name__ == "__main__":
     parser.add_argument("--final_only", action="store_true", help="Only analyse final.pt (reference models)")
     parser.add_argument("--games", type=int, default=1000, help="Games per player count per pool")
     parser.add_argument("--deterministic", action="store_true", help="Argmax play instead of sampling")
-    parser.add_argument("--out", default="finetune_analysis")
+    parser.add_argument("--out", default="evaluation/finetune_analysis")
     args = parser.parse_args()
     exploration = ExplorationType.DETERMINISTIC if args.deterministic else ExplorationType.RANDOM
     for run in args.runs:

@@ -261,7 +261,7 @@ def grouped_bars(ax, groups, get_values, colors=COLORS):
     ax.grid(axis="y", alpha=0.3)
     ax.set_axisbelow(True)
 
-def plot_win_rates(root="analysis"):
+def plot_win_rates(root="evaluation/analysis"):
     def win_rate(model, n, pool):
         rows = read_rows(root, model, n, pool, "game")
         return sum(row["winner"] == model for row in rows) / len(rows)
@@ -278,7 +278,7 @@ def plot_win_rates(root="analysis"):
     fig.savefig(os.path.join(root, "win_rates.png"), dpi=200)
     plt.close(fig)
 
-def plot_baseline_bot_win_rates(root="analysis"):
+def plot_baseline_bot_win_rates(root="evaluation/analysis"):
     bot_name = "first_certain_no_inference_bot"
     bot_label = first_certain_no_inference_bot.label
 
@@ -319,7 +319,7 @@ def behaviour(root, model, n, pool):
         "win_turns": [int(r["turns_taken"]) / n for r in wins],
     }
 
-def plot_behaviour(root="analysis", pool="test_pool"):
+def plot_behaviour(root="evaluation/analysis", pool="test_pool"):
     data = {}
     for method in METHODS:
         for n in (3, 4, 5, 6):
@@ -361,7 +361,7 @@ def plot_histograms(data, key, xlabel, bins, path):
     fig.savefig(path, dpi=200)
     plt.close(fig)
 
-def plot_head_to_head(root="analysis"):
+def plot_head_to_head(root="evaluation/analysis"):
     pairs = sorted(m for m in os.listdir(root) if "_vs_" in m)
 
     def values(method, n):
@@ -383,7 +383,7 @@ def plot_head_to_head(root="analysis"):
     fig.savefig(os.path.join(root, "head_to_head.png"), dpi=200)
     plt.close(fig)
 
-def plot_experiments(root="analysis"):
+def plot_experiments(root="evaluation/analysis"):
     plot_win_rates(root)
     plot_head_to_head(root)
     for pool in POOLS:
@@ -391,7 +391,7 @@ def plot_experiments(root="analysis"):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--root", default="analysis", help="Directory containing analysis results")
+    parser.add_argument("--root", default="evaluation/analysis", help="Directory containing analysis results")
     parser.add_argument("--baseline-bot", action="store_true", help="Plot the baseline bot's win rates")
     args = parser.parse_args()
     if args.baseline_bot:

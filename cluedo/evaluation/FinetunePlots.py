@@ -4,9 +4,9 @@ import os
 import statistics
 import matplotlib.pyplot as plt
 
-from Analysis import read_rows, behaviour, moving_average
+from evaluation.Analysis import read_rows, behaviour, moving_average
 
-ROOT = "finetune_analysis"
+ROOT = "evaluation/finetune_analysis"
 GULLIBLE, NORMAL = "falls_for_bluffs", "normal_knowledge"
 ARMS = {"ft_gullible": "Gullible bots", "ft_mixed": "Mixed arena", "ft_self": "Self-play (control)"}
 COLORS = {"ft_gullible": "#f47230", "ft_mixed": "#00b894", "ft_self": "#257de0"}

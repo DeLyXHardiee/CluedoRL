@@ -504,5 +504,5 @@ if __name__ == "__main__":
     elif args.mode == "eval":
         evaluate(load_actor(), TEST_POOL)
     elif args.mode == "plots":
-        from Analysis import plot_run
+        from evaluation.Analysis import plot_run
         plot_run("checkpoints/self_run_20261130-140039_5")
